@@ -1,0 +1,31 @@
+Simmer is licensed under the GNU GPL v3.0; see LICENSE.txt. The source code is at
+https://github.com/wadegrandoni/simmer
+
+Simmer is a practice simulator, shared free for use at your own discretion and risk, with no warranty.
+It is not affiliated with, endorsed by or supported by Split Second, Inc. Never use it on a computer
+that is timing a real race.
+
+It includes these components, each under its own license.
+
+NVIDIA Parakeet TDT 0.6B v2 (speech recognition model)
+  By NVIDIA. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+  Source: https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2
+  Converted to ONNX and quantized to int8 by the sherpa-onnx project.
+
+Kokoro 82M v0.19 (voice model)
+  By hexgrad. Licensed under Apache 2.0. Source: https://huggingface.co/hexgrad/Kokoro-82M
+
+sherpa-onnx (runs both models)
+  By the k2-fsa project. Licensed under Apache 2.0. Source: https://github.com/k2-fsa/sherpa-onnx
+
+espeak-ng (pronunciation, used by sherpa-onnx for the voices)
+  Licensed under GPL v3 or later. Source: https://github.com/espeak-ng/espeak-ng
+
+.NET, Windows Presentation Foundation, Entity Framework Core, ONNX Runtime
+  By Microsoft and contributors. Licensed under MIT.
+
+CommunityToolkit.Mvvm, NAudio, PDFsharp and MigraDoc, SkiaSharp, OpenTK
+  Licensed under MIT.
+
+Serilog, SQLitePCLRaw
+  Licensed under Apache 2.0. SQLite itself is in the public domain.

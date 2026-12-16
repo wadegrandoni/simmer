@@ -1,0 +1,47 @@
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+
+# dotnet
+*.nupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# SQLite database
+*.db
+*.db-journal
+
+# Test results
+[Tt]est[Rr]esult*/
+TestResults/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+nul
+
+# Speech models (about 1 GB) - run build/Get-SpeechModels.ps1
+**/Models/sherpa-onnx-*/
+**/Models/kokoro-*/
+**/Models/download-*/
+
+# Build output and downloaded tools
+publish/
+dist/
+build/tools/

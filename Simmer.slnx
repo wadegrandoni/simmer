@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Simmer.Core/Simmer.Core.csproj" />
+    <Project Path="src/Simmer.UI.Wpf/Simmer.UI.Wpf.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Simmer.Core.Tests/Simmer.Core.Tests.csproj" />
+    <Project Path="tests/Simmer.SplitSecond.Tests/Simmer.SplitSecond.Tests.csproj" />
+  </Folder>
+</Solution>

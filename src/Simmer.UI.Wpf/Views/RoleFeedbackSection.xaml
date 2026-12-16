@@ -1,0 +1,169 @@
+<UserControl x:Class="Simmer.UI.Wpf.Views.RoleFeedbackSection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Simmer.UI.Wpf.ViewModels"
+             xmlns:types="clr-namespace:Simmer.Core.Parrot.Types;assembly=Simmer.Core"
+             xmlns:converters="clr-namespace:Simmer.UI.Wpf.Converters"
+             mc:Ignorable="d"
+             d:DesignWidth="300" d:DesignHeight="400"
+             d:DataContext="{d:DesignInstance Type=vm:RoleFeedbackViewModel}">
+
+    <UserControl.Resources>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <converters:StringNotEmptyToVisibilityConverter x:Key="StringNotEmptyToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <Border Background="#E8E8E8" CornerRadius="8" Padding="12">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header with Role Name, Hand Time Button, and Stats -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding RoleName}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <!-- Hand Time Button (only visible for Starter and Finish Controller) -->
+                <Button Grid.Column="1" Content="Request Hand Time"
+                        Command="{Binding RequestHandTimeCommand}"
+                        IsEnabled="{Binding CanRequestHandTime}"
+                        Visibility="{Binding ShowHandTimeButton, Converter={StaticResource BoolToVisibilityConverter}}"
+                        Padding="6,2" Margin="8,0,0,0" FontSize="10"/>
+                <!-- BCA ToD Calc Link (only visible when Hand Time Button is visible) -->
+                <TextBlock Grid.Column="2" VerticalAlignment="Center" Margin="8,0,0,0"
+                           Visibility="{Binding ShowHandTimeButton, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Hyperlink NavigateUri="https://bcalpine.com/tools/handCalc/" RequestNavigate="Hyperlink_RequestNavigate">
+                        <Run Text="ToD Calc" FontSize="10"/>
+                    </Hyperlink>
+                </TextBlock>
+                <!-- Inline Stats -->
+                <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding PassCount}" FontSize="12" FontWeight="SemiBold" Foreground="#2E7D32"/>
+                    <TextBlock Text="/" FontSize="12" Foreground="Gray" Margin="2,0"/>
+                    <TextBlock Text="{Binding TotalCount}" FontSize="12" Foreground="Gray"/>
+                    <TextBlock Text="{Binding PassRate, StringFormat={}{0:F0}%}" FontSize="12" FontWeight="SemiBold" Margin="8,0,0,0"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Jury Radio Indicator (only visible for Jury) -->
+            <Border Grid.Row="1" x:Name="PttIndicator" CornerRadius="6" Padding="10,6"
+                    HorizontalAlignment="Left" Margin="0,8,0,0"
+                    ToolTip="{Binding PttKeyTooltip}"
+                    Visibility="{Binding ShowPttIndicator, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="#424242"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsPttHeld}" Value="True">
+                                <Setter Property="Background" Value="#4CAF50"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <StackPanel Orientation="Horizontal">
+                    <Path Data="M7,2V4H8V18A4,4 0 0,0 12,22A4,4 0 0,0 16,18V4H17V2H7M11,16C10.45,16 10,15.55 10,15C10,14.45 10.45,14 11,14C11.55,14 12,14.45 12,15C12,15.55 11.55,16 11,16M13,12H11V6H13V12Z"
+                          Width="16" Height="16" Stretch="Uniform">
+                        <Path.Style>
+                            <Style TargetType="Path">
+                                <Setter Property="Fill" Value="#9E9E9E"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsPttHeld}" Value="True">
+                                        <Setter Property="Fill" Value="White"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Path.Style>
+                    </Path>
+                    <TextBlock Text="Jury Radio" VerticalAlignment="Center" FontSize="11" FontWeight="SemiBold" Margin="6,0,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="#9E9E9E"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsPttHeld}" Value="True">
+                                        <Setter Property="Foreground" Value="White"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- Scrollable History List (newest at top) -->
+            <Border Grid.Row="2" Margin="0,8,0,0" CornerRadius="4" Background="#D0D0D0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <ItemsControl ItemsSource="{Binding Entries}" Padding="4">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type types:RoleCallEntry}">
+                                <!-- Card with colored background based on pass/fail for Heard entries -->
+                                <Border Margin="0,2" Padding="8,4" CornerRadius="4">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="#BDBDBD"/>
+                                            <Style.Triggers>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding Passed}" Value="True"/>
+                                                    </MultiDataTrigger.Conditions>
+                                                    <Setter Property="Background" Value="#C8E6C9"/>
+                                                </MultiDataTrigger>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding Passed}" Value="False"/>
+                                                    </MultiDataTrigger.Conditions>
+                                                    <Setter Property="Background" Value="#FFCDD2"/>
+                                                </MultiDataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <StackPanel>
+                                        <!-- Timestamp and Description -->
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Timestamp, StringFormat={}{0:HH:mm:ss}}"
+                                                       FontSize="10" Foreground="Gray"/>
+                                            <TextBlock Text="{Binding Description}" FontSize="10" FontWeight="SemiBold"
+                                                       Margin="8,0,0,0"
+                                                       Visibility="{Binding Description, Converter={StaticResource StringNotEmptyToVisibilityConverter}}"/>
+                                        </StackPanel>
+                                        <!-- Message with prefix (Said:/Heard:/or just text for Skipped) -->
+                                        <TextBlock Text="{Binding DisplayText}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                        <!-- Reason (for failures) -->
+                                        <TextBlock Text="{Binding Reason}" FontSize="10" Foreground="#B71C1C"
+                                                   FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,2,0,0"
+                                                   Visibility="{Binding Reason, Converter={StaticResource StringNotEmptyToVisibilityConverter}}"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Error Display -->
+            <Border Grid.Row="3" Background="#FFEBEE" CornerRadius="4" Padding="8" Margin="0,8,0,0"
+                    Visibility="{Binding HasError, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{Binding ErrorMessage}" Foreground="#C62828" TextWrapping="Wrap" FontSize="11"/>
+                    <Button Grid.Column="1" Content="X" Command="{Binding DismissErrorCommand}"
+                            Background="Transparent" Foreground="#C62828" Padding="4" FontSize="10"
+                            BorderThickness="0"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

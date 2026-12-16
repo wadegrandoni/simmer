@@ -1,0 +1,217 @@
+<UserControl x:Class="Simmer.UI.Wpf.Views.SimulationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Simmer.UI.Wpf.ViewModels"
+             xmlns:views="clr-namespace:Simmer.UI.Wpf.Views"
+             xmlns:viz="clr-namespace:Simmer.UI.Wpf.Visualization"
+             xmlns:diag="clr-namespace:Simmer.UI.Wpf.Diagnostics"
+             xmlns:converters="clr-namespace:Simmer.UI.Wpf.Converters"
+             mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="600"
+             d:DataContext="{d:DesignInstance Type=vm:SimulationViewModel}">
+
+    <UserControl.Resources>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <converters:CountToVisibilityConverter x:Key="CountToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Main Content -->
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <StackPanel Grid.Row="0" Margin="20,15,20,10">
+                <TextBlock Text="Race Simulation" FontSize="24" FontWeight="Bold"/>
+                <TextBlock Text="{Binding RaceName}" FontSize="16" Foreground="Gray" Margin="0,5,0,0"/>
+                <TextBlock Text="{Binding RaceInfo}" FontSize="12" Foreground="Gray"/>
+                <TextBlock Text="{Binding StatusMessage}" Margin="0,10,0,0" FontWeight="SemiBold"/>
+            </StackPanel>
+
+            <!-- Course Visualization (main area) -->
+            <Grid Grid.Row="1" Margin="20,5">
+                <Border CornerRadius="8" ClipToBounds="True" Background="#E8E8E8">
+                    <viz:CourseView Frame="{Binding CurrentVizFrame}" MinHeight="300"/>
+                </Border>
+
+                <diag:DiagnosticsView
+                    Metrics="{Binding Diagnostics.Metrics}"
+                    Width="196" Height="156"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Margin="8,8,0,0"
+                    Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibilityConverter}}"/>
+            </Grid>
+
+            <!-- Compact Status Strip (In Gate, On Course, Last Finished, Scoring) -->
+            <Border Grid.Row="2" Background="#E8E8E8" Margin="20,5,20,0" Padding="15,10" CornerRadius="8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- In Gate -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="0,0,20,0">
+                        <TextBlock Text="In Gate:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                        <Border Background="#0078D4" CornerRadius="4" Padding="12,4" Margin="8,0,0,0">
+                            <TextBlock Text="{Binding CurrentBibInGate}" FontSize="16" FontWeight="Bold"
+                                       Foreground="White" VerticalAlignment="Center"/>
+                        </Border>
+                        <!-- Countdown (inline) -->
+                        <Border Background="#2196F3" CornerRadius="4" Padding="8,4" Margin="4,0,0,0"
+                                Visibility="{Binding ShowCountdown, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding CountdownSeconds}" FontSize="14" FontWeight="Bold"
+                                           Foreground="White" VerticalAlignment="Center"/>
+                                <TextBlock Text="s" FontSize="12" Foreground="White" VerticalAlignment="Center" Margin="3,0,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- On Course -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,20,0">
+                        <TextBlock Text="On Course:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                        <Border Background="Orange" CornerRadius="4" Padding="12,4" Margin="8,0,0,0">
+                            <TextBlock Text="{Binding BibsOnCourse}" FontSize="14" FontWeight="Bold"
+                                       Foreground="White" VerticalAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Last Finished -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                        <TextBlock Text="Last Finished:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                        <Border Background="Green" CornerRadius="4" Padding="12,4" Margin="8,0,0,0">
+                            <TextBlock Text="{Binding LastFinishedBib}" FontSize="16" FontWeight="Bold"
+                                       Foreground="White" VerticalAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Spacer -->
+                    <Border Grid.Column="3"/>
+
+                    <!-- Live Score (compact) -->
+                    <StackPanel Grid.Column="4" Orientation="Horizontal"
+                                Visibility="{Binding IsRealTimeScoringEnabled, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock Text="Score:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                        <Border Background="#0078D4" CornerRadius="4" Padding="8,4" Margin="8,0,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding CurrentScore, StringFormat={}{0:F0}%}" FontSize="14" FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="{Binding CurrentGrade}" FontSize="14" FontWeight="Bold" Foreground="White" Margin="4,0,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Text="{Binding CorrectFinishes}" FontWeight="SemiBold" Foreground="Green" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                        <TextBlock Text="/" Foreground="Gray" VerticalAlignment="Center" Margin="2,0"/>
+                        <TextBlock Text="{Binding RecordedFinishes}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Jury DNFs Panel (only visible when there are announced DNFs) -->
+            <Border Grid.Row="3" Background="#E8E8E8" Margin="20,5,20,0" Padding="10" CornerRadius="8"
+                    Visibility="{Binding AnnouncedDnfs.Count, Converter={StaticResource CountToVisibilityConverter}}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Jury DNFs:" FontWeight="SemiBold" Foreground="#E53935" VerticalAlignment="Center"/>
+                    <ItemsControl ItemsSource="{Binding AnnouncedDnfs}" Margin="10,0,0,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#E53935" CornerRadius="4" Padding="8,4" Margin="0,0,8,0">
+                                    <TextBlock Text="{Binding}" Foreground="White" FontWeight="SemiBold"/>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Discrepancies Panel (only visible when there are discrepancies) -->
+            <Border Grid.Row="4" Background="#E8E8E8" Margin="20,5,20,0" Padding="15" CornerRadius="8" MaxHeight="120"
+                    Visibility="{Binding LiveDiscrepancies.Count, Converter={StaticResource CountToVisibilityConverter}}">
+                <StackPanel>
+                    <TextBlock Text="Discrepancies" FontSize="14" FontWeight="SemiBold" Foreground="Orange"/>
+                    <ScrollViewer MaxHeight="80" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding LiveDiscrepancies}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="50"/>
+                                            <ColumnDefinition Width="100"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding Bib, StringFormat=Bib {0}}" FontWeight="SemiBold"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Issue}" Foreground="Orange"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Details}" Foreground="Gray"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+
+            <!-- Progress and Controls -->
+            <Border Grid.Row="5" Background="#E8E8E8" Margin="20,10,20,20" Padding="15" CornerRadius="8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Progress:" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding CompletedCompetitors}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" Margin="15,0,0,0"/>
+                        <TextBlock Text="/" VerticalAlignment="Center" Margin="5,0"/>
+                        <TextBlock Text="{Binding TotalCompetitors}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        <TextBlock Text="competitors" VerticalAlignment="Center" Foreground="Gray" Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button Content="Start" Command="{Binding StartSimulationCommand}"
+                                IsEnabled="{Binding CanStart}" Padding="20,10" Margin="0,0,10,0"/>
+                        <Button Content="{Binding PauseButtonText}" Command="{Binding PauseSimulationCommand}"
+                                IsEnabled="{Binding IsRunning}" Padding="20,10" Margin="0,0,10,0"/>
+                        <Button Content="Stop" Command="{Binding StopSimulationCommand}"
+                                IsEnabled="{Binding IsRunning}" Padding="20,10"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Role Feedback Panels -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      Visibility="{Binding ShowRoleFeedback, Converter={StaticResource BoolToVisibilityConverter}}">
+            <StackPanel Margin="0,20,20,20" Width="420">
+                <!-- Starter Feedback -->
+                <views:RoleFeedbackSection DataContext="{Binding StarterFeedback}" Height="300" Margin="0,0,0,10"/>
+
+                <!-- Jury Feedback (with PTT indicator) -->
+                <views:RoleFeedbackSection DataContext="{Binding JuryFeedback}" Height="300" Margin="0,0,0,10"/>
+
+                <!-- Finish Controller Feedback -->
+                <views:RoleFeedbackSection DataContext="{Binding FinishControllerFeedback}" Height="300"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

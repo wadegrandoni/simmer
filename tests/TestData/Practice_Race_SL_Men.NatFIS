@@ -1,0 +1,730 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SST_USSA_FIS_Race>
+  <CurrentSex>Men</CurrentSex>
+  <Men>
+    <NumberComps>20</NumberComps>
+    <Header>
+      <Country>USA</Country>
+      <GoverningBody>SIMMER TRAINING</GoverningBody>
+      <LGB>NAT</LGB>
+      <ClubName>SIMMER CLUB</ClubName>
+      <SkiAreaName>SIMMER SKI AREA</SkiAreaName>
+      <State>CO</State>
+      <TimingEquipment>SIMMER SIMULATOR</TimingEquipment>
+      <RaceName>Practice Race</RaceName>
+      <USSARaceCode>SIM20260115</USSARaceCode>
+      <RaceDate>46037</RaceDate>
+      <RaceType>2</RaceType>
+      <RaceLevel>U</RaceLevel>
+      <RaceLocation>TRAINING COURSE</RaceLocation>
+      <StartElev>2000</StartElev>
+      <FinishElev>1700</FinishElev>
+      <NumRuns>2</NumRuns>
+      <NumInTopSeed>30</NumInTopSeed>
+      <NumToReverse>30</NumToReverse>
+      <ScoredRace>Y</ScoredRace>
+      <SnowboardNumJudges>5</SnowboardNumJudges>
+      <HalfPJudgeFunction1>Motion</HalfPJudgeFunction1>
+      <HalfPJudgeFunction2>Rotation</HalfPJudgeFunction2>
+      <HalfPJudgeFunction3>Amplitude</HalfPJudgeFunction3>
+      <HalfPJudgeFunction4>Overall Impression</HalfPJudgeFunction4>
+      <HalfPJudgeFunction5>Overall Impression</HalfPJudgeFunction5>
+      <HalfPJudgeFunction6>Overall Impression</HalfPJudgeFunction6>
+      <USCSAVideoOutput>Y</USCSAVideoOutput>
+    </Header>
+    <Officials>
+    </Officials>
+    <RunData1>
+      <Forunner1>
+        <Name>ERTL, Tobias</Name>
+      </Forunner1>
+      <Forunner2>
+        <Name>LUITZ, Markus</Name>
+      </Forunner2>
+      <Forunner3>
+        <Name>READ, Manuel</Name>
+      </Forunner3>
+      <StartTime>36000</StartTime>
+    </RunData1>
+    <RunData2>
+      <StartTime>50400</StartTime>
+    </RunData2>
+    <FFactors>
+      <FNumber1>1250</FNumber1>
+      <FNumber2>730</FNumber2>
+      <FNumber3>1010</FNumber3>
+      <FNumber4>1190</FNumber4>
+      <FNumber5>1360</FNumber5>
+      <FNumber6>850</FNumber6>
+      <USSAMaxSeed5>990</USSAMaxSeed5>
+      <FISMaxSeed5>990</FISMaxSeed5>
+      <XCFNumber1>800</XCFNumber1>
+      <XCFNumber2>1000</XCFNumber2>
+      <XCFNumber3>600</XCFNumber3>
+    </FFactors>
+    <RTData>
+      <RTCountry>USA</RTCountry>
+      <RTState>CO</RTState>
+      <RTResort>SIMMER SKI AREA</RTResort>
+      <RTRaceType>Slalom</RTRaceType>
+      <RTSex>Men</RTSex>
+      <RTDate>46037</RTDate>
+      <RTTime>18000</RTTime>
+    </RTData>
+    <FISLiveData>
+    </FISLiveData>
+    <Notes>
+      <CurrentPage>0</CurrentPage>
+    </Notes>
+    <Comp>
+      <Bib>1</Bib>
+      <Name>STREET, Isaiah</Name>
+      <StartNumber>1</StartNumber>
+      <USSANumber> 103863</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>MTWAS</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>MTWAS</ClubQuota>
+      <Time1>
+        <Status>1</Status>
+        <MicroStart>28558000000</MicroStart>
+        <MicroFinish>28600000000</MicroFinish>
+        <SystemStart>28558182</SystemStart>
+        <Audit1>507854785D43765C7946020811761646625956444D75456D504574407F5A191274324D112610544C41010C2015516E18260B15614D2E4B1E375974461427162850252F032604521B</Audit1>
+      </Time1>
+      <Custom1>MTWAS</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>2</Bib>
+      <Name>LUITZ, Alexander</Name>
+      <StartNumber>2</StartNumber>
+      <USSANumber> 119636</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>SMTRS</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>SMTRS</ClubQuota>
+      <Time1>
+        <Status>1</Status>
+        <MicroStart>28592000000</MicroStart>
+        <MicroFinish>28634000000</MicroFinish>
+        <SystemStart>28592479</SystemStart>
+        <Audit1>507854785D43765C7946020811771643665956444D75456D504574407F5A191274324D112610544C41010C2015516E18260B15614D2E4B1E375974461427162850252F032604521B</Audit1>
+      </Time1>
+      <Custom1>SMTRS</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>3</Bib>
+      <Name>GOLDBERG, Phil</Name>
+      <StartNumber>3</StartNumber>
+      <USSANumber> 118591</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>FERNI</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>FERNI</ClubQuota>
+      <Time1>
+        <Status>2</Status>
+        <MicroStart>28637000000</MicroStart>
+        <SystemStart>28637365</SystemStart>
+        <Audit1>507854785D43765C7946020811771641635956444D75456D5051662A012C191274324D112610544C41010C2015516E18260B15614D2E4B1E375974461427162850252F032604521B</Audit1>
+      </Time1>
+      <Custom1>FERNI</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>4</Bib>
+      <Name>SHIFFRIN, Ryan</Name>
+      <StartNumber>4</StartNumber>
+      <USSANumber> 128612</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>NAKUS</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>NAKUS</ClubQuota>
+      <Time1>
+        <Status>2</Status>
+        <MicroStart>28677000000</MicroStart>
+        <SystemStart>28677028</SystemStart>
+        <Audit1>507854785D43765C79460208117816416B5956444D75456D5051662A012C191274324D112610544C41010C2015516E18260B15614D2E4B1E375974461427162850252F032604521B</Audit1>
+      </Time1>
+      <Custom1>NAKUS</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>5</Bib>
+      <Name>MURRAY, Jeff</Name>
+      <StartNumber>5</StartNumber>
+      <USSANumber> 134494</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>KAT</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>KAT</ClubQuota>
+      <Time1>
+        <Status>1</Status>
+        <MicroStart>28715000000</MicroStart>
+        <MicroFinish>28765000000</MicroFinish>
+        <SystemStart>28715647</SystemStart>
+        <Audit1>507854785D43765C7946020811791640675956444D75456D504476407F5A191274324D112610544C41010C2015516E18260B15614D2E4B1E375974461427162850252F032604521B</Audit1>
+      </Time1>
+      <Custom1>KAT</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>6</Bib>
+      <Name>NOEL, Mathieu</Name>
+      <StartNumber>6</StartNumber>
+      <USSANumber> 136615</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>JSC</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>JSC</ClubQuota>
+      <Time1>
+        <Status>1</Status>
+        <MicroStart>28754000000</MicroStart>
+        <MicroFinish>28798000000</MicroFinish>
+        <SystemStart>28754248</SystemStart>
+        <Audit1>507854785D43765C79460208117916476A5956444D75456D504572407F5A191274324D112610544C41010C2015516E18260B15614D2E4B1E375974461427162850252F032604521B</Audit1>
+      </Time1>
+      <Custom1>JSC</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>7</Bib>
+      <Name>ROBNIK, Nejc</Name>
+      <StartNumber>7</StartNumber>
+      <USSANumber> 165313</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>VERNO</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>VERNO</ClubQuota>
+      <Time1>
+        <Status>1</Status>
+        <MicroStart>28789000000</MicroStart>
+        <MicroFinish>28835000000</MicroFinish>
+        <SystemStart>28789087</SystemStart>
+        <Audit1>507854785D43765C79460D0814701641675956444D75456D504570407F5A191274324D112610544C41010C2015516E18260B15614D2E4B1E375974461427162850252F032604521B</Audit1>
+      </Time1>
+      <Custom1>VERNO</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>8</Bib>
+      <Name>GHEDINA, Stefano</Name>
+      <StartNumber>8</StartNumber>
+      <USSANumber> 168497</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>PANO</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>PANO</ClubQuota>
+      <Time1>
+        <Status>1</Status>
+        <MicroStart>28831000000</MicroStart>
+        <MicroFinish>28874000000</MicroFinish>
+        <SystemStart>28831311</SystemStart>
+        <Audit1>507854785D43765C79460D0814711643665956444D75456D504575407F5A191274324D112610544C41010C2015516E18260B15614D2E4B1E375974461427162850252F032604521B</Audit1>
+      </Time1>
+      <Custom1>PANO</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>9</Bib>
+      <Name>LARSSON, Jens</Name>
+      <StartNumber>9</StartNumber>
+      <USSANumber> 168270</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>RHSC</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>RHSC</ClubQuota>
+      <Time1>
+        <Status>1</Status>
+        <MicroStart>28876000000</MicroStart>
+        <MicroFinish>28920000000</MicroFinish>
+        <SystemStart>28876448</SystemStart>
+        <Audit1>507854785D43765C79460D0814721642625956444D75456D504572407F5A191274324D112610544C41010C2015516E18260B15614D2E4B1E375974461427162850252F032604521B</Audit1>
+      </Time1>
+      <Custom1>RHSC</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>10</Bib>
+      <Name>LIGETY, Luke</Name>
+      <StartNumber>10</StartNumber>
+      <USSANumber> 189137</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>NATC</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>NATC</ClubQuota>
+      <Time1>
+        <Status>1</Status>
+        <MicroStart>28908000000</MicroStart>
+        <MicroFinish>28950000000</MicroFinish>
+        <SystemStart>28908152</SystemStart>
+        <Audit1>507854785D43765C79460D0814721641625956444D75456D504574407F5A191274324D112610544C41010C2015516E18260B15614D2E4B1E375974461427162850252F032604521B</Audit1>
+      </Time1>
+      <Custom1>NATC</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>11</Bib>
+      <Name>MUELLER, Pirmin</Name>
+      <StartNumber>11</StartNumber>
+      <USSANumber> 183866</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>PASKA</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>PASKA</ClubQuota>
+      <Custom1>PASKA</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>12</Bib>
+      <Name>GOITSCHEL, Julien</Name>
+      <StartNumber>12</StartNumber>
+      <USSANumber> 125960</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>CYPRE</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>CYPRE</ClubQuota>
+      <Time1>
+        <Status>1</Status>
+        <MicroStart>28989000000</MicroStart>
+        <MicroFinish>29040000000</MicroFinish>
+        <SystemStart>28989579</SystemStart>
+        <Audit1>507854785D43765C79460D0814741642625956444D75456D504477407F5A191274324D112610544C41010C2015516E18260B15614D2E4B1E375974461427162850252F032604521B</Audit1>
+      </Time1>
+      <Custom1>CYPRE</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>13</Bib>
+      <Name>COLOGNA, Marco</Name>
+      <StartNumber>13</StartNumber>
+      <USSANumber> 134345</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>BVQ</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>BVQ</ClubQuota>
+      <Time1>
+        <Status>1</Status>
+        <MicroStart>29029000000</MicroStart>
+        <MicroFinish>29079000000</MicroFinish>
+        <SystemStart>29029374</SystemStart>
+        <Audit1>507854785D43765C79460D08147416416B5956444D75456D504476407F5A191274324D112610544C41010C2015516E18260B15614D2E4B1E375974461427162850252F032604521B</Audit1>
+      </Time1>
+      <Custom1>BVQ</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>14</Bib>
+      <Name>SVINDAL, Timon</Name>
+      <StartNumber>14</StartNumber>
+      <USSANumber> 173565</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>JSC</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>JSC</ClubQuota>
+      <Time1>
+        <Status>1</Status>
+        <MicroStart>29129000000</MicroStart>
+        <MicroFinish>29146000000</MicroFinish>
+        <SystemStart>29129824</SystemStart>
+        <Audit1>507854785D43765C79460D0814751646645956444D75456D504071407F5A191274324D112610544C41010C2015516E18260B15614D2E4B1E375974461427162850252F032604521B</Audit1>
+      </Time1>
+      <Custom1>JSC</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>15</Bib>
+      <Name>HAUGEN, Lucas</Name>
+      <StartNumber>15</StartNumber>
+      <USSANumber> 147434</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>WINDR</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>WINDR</ClubQuota>
+      <Time1>
+        <Status>1</Status>
+        <MicroStart>29165000000</MicroStart>
+        <MicroFinish>29177000000</MicroFinish>
+        <SystemStart>29165311</SystemStart>
+        <Audit1>507854785D43765C79460D0814761643655956444D75456D504074407F5A191274324D112610544C41010C2015516E18260B15614D2E4B1E375974461427162850252F032604521B</Audit1>
+      </Time1>
+      <Custom1>WINDR</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>16</Bib>
+      <Name>BRAATHEN, Adrian</Name>
+      <StartNumber>16</StartNumber>
+      <USSANumber> 150082</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>RHSC</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>RHSC</ClubQuota>
+      <Custom1>RHSC</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>17</Bib>
+      <Name>MYHRER, Erik</Name>
+      <StartNumber>17</StartNumber>
+      <USSANumber> 171284</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>SUNSH</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>SUNSH</ClubQuota>
+      <Custom1>SUNSH</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>18</Bib>
+      <Name>ZUBCIC, Patrik</Name>
+      <StartNumber>18</StartNumber>
+      <USSANumber> 185889</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>SEYMR</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>SEYMR</ClubQuota>
+      <Time1>
+        <Status>1</Status>
+        <MicroStart>29238000000</MicroStart>
+        <MicroFinish>29281000000</MicroFinish>
+        <SystemStart>29238288</SystemStart>
+        <Audit1>507854785D43765C79460D0814781642635956444D75456D504575407F5A191274324D112610544C41010C2015516E18260B15614D2E4B1E375974461427162850252F032604521B</Audit1>
+      </Time1>
+      <Custom1>SEYMR</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>19</Bib>
+      <Name>PODBORSKI, Brady</Name>
+      <StartNumber>19</StartNumber>
+      <USSANumber> 113185</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>FAST</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>FAST</ClubQuota>
+      <Time1>
+        <Status>1</Status>
+        <MicroStart>29289000000</MicroStart>
+        <MicroFinish>29333000000</MicroFinish>
+        <SystemStart>29289530</SystemStart>
+        <Audit1>507854785D43765C79460D0814781647615956444D75456D504572407F5A191274324D112610544C41010C2015516E18260B15614D2E4B1E375974461427162850252F032604521B</Audit1>
+      </Time1>
+      <Custom1>FAST</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>20</Bib>
+      <Name>ZUBCIC, Elias</Name>
+      <StartNumber>20</StartNumber>
+      <USSANumber> 154012</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>OST</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>OST</ClubQuota>
+      <Time1>
+        <MicroStart>29337000000</MicroStart>
+        <SystemStart>29337360</SystemStart>
+      </Time1>
+      <Custom1>OST</Custom1>
+    </Comp>
+  </Men>
+  <Women>
+    <NumberComps>0</NumberComps>
+    <Header>
+      <Country>USA</Country>
+      <RaceType>2</RaceType>
+      <NumRuns>2</NumRuns>
+      <USCSAVideoOutput>Y</USCSAVideoOutput>
+    </Header>
+    <Officials>
+    </Officials>
+    <RunData1>
+    </RunData1>
+    <RunData2>
+    </RunData2>
+    <FFactors>
+    </FFactors>
+    <RTData>
+      <RTCountry></RTCountry>
+      <RTState></RTState>
+      <RTResort></RTResort>
+      <RTRaceType></RTRaceType>
+      <RTSex></RTSex>
+      <RTDate>0</RTDate>
+      <RTTime>0</RTTime>
+    </RTData>
+    <FISLiveData>
+    </FISLiveData>
+    <Notes>
+      <CurrentPage>0</CurrentPage>
+    </Notes>
+  </Women>
+    <TimingLog>
+      <Log>                                                                                </Log>
+      <Log>Starting timing session, run 1, MEN                                             </Log>
+      <Log>                                                                                </Log>
+      <Log>Bib FA   start assigned  7:53:35.000000 run 1                                   </Log>
+      <Log>Bib FA   finish assigned  7:54:24.000000 run 1                                  </Log>
+      <Log>Bib FA   elapsed    49.00                                                       </Log>
+      <Log>Bib FB   start assigned  7:54:28.000000 run 1                                   </Log>
+      <Log>Bib FC   start assigned  7:55:00.000000 run 1                                   </Log>
+      <Log>Bib FB   finish assigned  7:55:15.000000 run 1                                  </Log>
+      <Log>Bib FB   elapsed    47.00                                                       </Log>
+      <Log>Bib FC   finish assigned  7:55:46.000000 run 1                                  </Log>
+      <Log>Bib FC   elapsed    46.00                                                       </Log>
+      <Log>Bib 1    start assigned  7:55:58.000000 run 1                                   </Log>
+      <Log>Bib 2    start assigned  7:56:32.000000 run 1                                   </Log>
+      <Log>Bib 1    finish assigned  7:56:40.000000 run 1                                  </Log>
+      <Log>Bib 1    elapsed    42.00                                                       </Log>
+      <Log>Bib 2    finish assigned  7:57:14.000000 run 1                                  </Log>
+      <Log>Bib 2    elapsed    42.00                                                       </Log>
+      <Log>Bib 3    start assigned  7:57:17.000000 run 1                                   </Log>
+      <Log>Bib 3    DNF run 1                                                              </Log>
+      <Log>Bib 4    start assigned  7:57:57.000000 run 1                                   </Log>
+      <Log>Bib 5    start assigned  7:58:35.000000 run 1                                   </Log>
+      <Log>Bib 4    DNF run 1                                                              </Log>
+      <Log>Bib 6    start assigned  7:59:14.000000 run 1                                   </Log>
+      <Log>Bib 5    finish assigned  7:59:25.000000 run 1                                  </Log>
+      <Log>Bib 5    elapsed    50.00                                                       </Log>
+      <Log>Bib 7    start assigned  7:59:49.000000 run 1                                   </Log>
+      <Log>Bib 6    finish assigned  7:59:58.000000 run 1                                  </Log>
+      <Log>Bib 6    elapsed    44.00                                                       </Log>
+      <Log>Bib 8    start assigned  8:00:31.000000 run 1                                   </Log>
+      <Log>Bib 7    finish assigned  8:00:35.000000 run 1                                  </Log>
+      <Log>Bib 7    elapsed    46.00                                                       </Log>
+      <Log>Bib 8    finish assigned  8:01:14.000000 run 1                                  </Log>
+      <Log>Bib 8    elapsed    43.00                                                       </Log>
+      <Log>Bib 9    start assigned  8:01:16.000000 run 1                                   </Log>
+      <Log>Bib 10   start assigned  8:01:48.000000 run 1                                   </Log>
+      <Log>Bib 9    finish assigned  8:02:00.000000 run 1                                  </Log>
+      <Log>Bib 9    elapsed    44.00                                                       </Log>
+      <Log>Bib 10   finish assigned  8:02:30.000000 run 1                                  </Log>
+      <Log>Bib 10   elapsed    42.00                                                       </Log>
+      <Log>Bib 12   start assigned  8:03:09.000000 run 1                                   </Log>
+      <Log>Bib 13   start assigned  8:03:49.000000 run 1                                   </Log>
+      <Log>Bib 12   finish assigned  8:04:00.000000 run 1                                  </Log>
+      <Log>Bib 12   elapsed    51.00                                                       </Log>
+      <Log>Bib 13   finish assigned  8:04:39.000000 run 1                                  </Log>
+      <Log>Bib 13   elapsed    50.00                                                       </Log>
+      <Log>Bib 14   start assigned  8:04:40.000000 run 1                                   </Log>
+      <Log>Bib 14   false start                                                            </Log>
+      <Log>Finish  8:05:28.000000 not assigned (nobody on course)                          </Log>
+      <Log>Bib 14   start assigned  8:05:29.000000 run 1                                   </Log>
+      <Log>Bib 14   finish assigned  8:05:46.000000 run 1                                  </Log>
+      <Log>Bib 14   elapsed    17.00                                                       </Log>
+      <Log>Bib 15   start assigned  8:06:05.000000 run 1                                   </Log>
+      <Log>Bib 15   finish assigned  8:06:17.000000 run 1                                  </Log>
+      <Log>Bib 15   elapsed    12.00                                                       </Log>
+      <Log>Finish  8:06:52.000000 not assigned (nobody on course)                          </Log>
+      <Log>Bib 18   start assigned  8:07:18.000000 run 1                                   </Log>
+      <Log>Bib 18   finish assigned  8:08:01.000000 run 1                                  </Log>
+      <Log>Bib 18   elapsed    43.00                                                       </Log>
+      <Log>Bib 19   start assigned  8:08:09.000000 run 1                                   </Log>
+      <Log>Bib 19   finish assigned  8:08:53.000000 run 1                                  </Log>
+      <Log>Bib 19   elapsed    44.00                                                       </Log>
+      <Log>Bib 20   start assigned  8:08:57.000000 run 1                                   </Log>
+    </TimingLog>
+</SST_USSA_FIS_Race>

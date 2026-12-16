@@ -1,0 +1,745 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SST_USSA_FIS_Race>
+  <CurrentSex>Men</CurrentSex>
+  <Men>
+    <NumberComps>30</NumberComps>
+    <Header>
+      <Country>USA</Country>
+      <GoverningBody>SIMMER TRAINING</GoverningBody>
+      <LGB>NAT</LGB>
+      <ClubName>SIMMER CLUB</ClubName>
+      <SkiAreaName>SIMMER SKI AREA</SkiAreaName>
+      <State>CO</State>
+      <TimingEquipment>SIMMER SIMULATOR</TimingEquipment>
+      <RaceName>Sample Slalom</RaceName>
+      <USSARaceCode>SIM01</USSARaceCode>
+      <RaceDate>46371</RaceDate>
+      <RaceType>2</RaceType>
+      <RaceLevel>U</RaceLevel>
+      <RaceLocation>TRAINING COURSE</RaceLocation>
+      <StartElev>2000</StartElev>
+      <FinishElev>1700</FinishElev>
+      <NumRuns>2</NumRuns>
+      <NumInTopSeed>30</NumInTopSeed>
+      <NumToReverse>30</NumToReverse>
+      <ScoredRace>Y</ScoredRace>
+      <USCSAVideoOutput>Y</USCSAVideoOutput>
+    </Header>
+    <Officials>
+</Officials>
+    <RunData1>
+      <Forunner1>
+        <Name>FORERUNNER, Alpha</Name>
+      </Forunner1>
+      <Forunner2>
+        <Name>FORERUNNER, Bravo</Name>
+      </Forunner2>
+      <Forunner3>
+        <Name>FORERUNNER, Charlie</Name>
+      </Forunner3>
+      <StartTime>36000</StartTime>
+    </RunData1>
+    <RunData2>
+      <StartTime>50400</StartTime>
+    </RunData2>
+    <FFactors>
+      <FNumber1>1250</FNumber1>
+      <FNumber2>730</FNumber2>
+      <FNumber3>1010</FNumber3>
+      <FNumber4>1190</FNumber4>
+      <FNumber5>1360</FNumber5>
+      <FNumber6>850</FNumber6>
+    </FFactors>
+    <RTData>
+</RTData>
+    <FISLiveData>
+</FISLiveData>
+    <Notes>
+      <CurrentPage>0</CurrentPage>
+    </Notes>
+    <Comp>
+      <Bib>1</Bib>
+      <Name>ASPEN, Alex</Name>
+      <StartNumber>1</StartNumber>
+      <USSANumber> 146727</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>HARPR</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>HARPR</ClubQuota>
+      <Custom1>HARPR</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>2</Bib>
+      <Name>BIRCH, Ben</Name>
+      <StartNumber>2</StartNumber>
+      <USSANumber> 113980</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>APEX</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>APEX</ClubQuota>
+      <Custom1>APEX</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>3</Bib>
+      <Name>CEDAR, Cole</Name>
+      <StartNumber>3</StartNumber>
+      <USSANumber> 140403</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>PASKA</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>PASKA</ClubQuota>
+      <Custom1>PASKA</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>4</Bib>
+      <Name>DRIFT, Dan</Name>
+      <StartNumber>4</StartNumber>
+      <USSANumber> 102754</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>HARPR</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>HARPR</ClubQuota>
+      <Custom1>HARPR</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>5</Bib>
+      <Name>EMBER, Eli</Name>
+      <StartNumber>5</StartNumber>
+      <USSANumber> 163969</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>CAS</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>CAS</ClubQuota>
+      <Custom1>CAS</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>6</Bib>
+      <Name>FROST, Finn</Name>
+      <StartNumber>6</StartNumber>
+      <USSANumber> 183436</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>SEYMR</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>SEYMR</ClubQuota>
+      <Custom1>SEYMR</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>7</Bib>
+      <Name>GLACIER, Gus</Name>
+      <StartNumber>7</StartNumber>
+      <USSANumber> 184244</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>GKHAT</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>GKHAT</ClubQuota>
+      <Custom1>GKHAT</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>8</Bib>
+      <Name>HOLLOW, Hugo</Name>
+      <StartNumber>8</StartNumber>
+      <USSANumber> 113358</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>WSC</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>WSC</ClubQuota>
+      <Custom1>WSC</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>9</Bib>
+      <Name>ICEFIELD, Ian</Name>
+      <StartNumber>9</StartNumber>
+      <USSANumber> 169260</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>WHWTR</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>WHWTR</ClubQuota>
+      <Custom1>WHWTR</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>10</Bib>
+      <Name>JUNIPER, Jack</Name>
+      <StartNumber>10</StartNumber>
+      <USSANumber> 177391</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>KAT</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>KAT</ClubQuota>
+      <Custom1>KAT</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>11</Bib>
+      <Name>KESTREL, Kai</Name>
+      <StartNumber>11</StartNumber>
+      <USSANumber> 169422</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>SEYMR</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>SEYMR</ClubQuota>
+      <Custom1>SEYMR</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>12</Bib>
+      <Name>LARCH, Leo</Name>
+      <StartNumber>12</StartNumber>
+      <USSANumber> 144436</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>BVQ</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>BVQ</ClubQuota>
+      <Custom1>BVQ</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>13</Bib>
+      <Name>MAPLE, Max</Name>
+      <StartNumber>13</StartNumber>
+      <USSANumber> 147888</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>LLAM</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>LLAM</ClubQuota>
+      <Custom1>LLAM</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>14</Bib>
+      <Name>NORTHWIND, Nate</Name>
+      <StartNumber>14</StartNumber>
+      <USSANumber> 191417</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>SUNSH</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>SUNSH</ClubQuota>
+      <Custom1>SUNSH</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>15</Bib>
+      <Name>OAKLEY, Owen</Name>
+      <StartNumber>15</StartNumber>
+      <USSANumber> 152063</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>CYPRE</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>CYPRE</ClubQuota>
+      <Custom1>CYPRE</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>16</Bib>
+      <Name>PINE, Pete</Name>
+      <StartNumber>16</StartNumber>
+      <USSANumber> 162627</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>KAT</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>KAT</ClubQuota>
+      <Custom1>KAT</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>17</Bib>
+      <Name>QUARTZ, Quinn</Name>
+      <StartNumber>17</StartNumber>
+      <USSANumber> 134160</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>CWASC</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>CWASC</ClubQuota>
+      <Custom1>CWASC</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>18</Bib>
+      <Name>RIDGELINE, Reid</Name>
+      <StartNumber>18</StartNumber>
+      <USSANumber> 179650</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>BVQ</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>BVQ</ClubQuota>
+      <Custom1>BVQ</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>19</Bib>
+      <Name>SLATE, Sam</Name>
+      <StartNumber>19</StartNumber>
+      <USSANumber> 167934</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>REVEL</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>REVEL</ClubQuota>
+      <Custom1>REVEL</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>20</Bib>
+      <Name>TAMARACK, Theo</Name>
+      <StartNumber>20</StartNumber>
+      <USSANumber> 151017</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>JSC</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>JSC</ClubQuota>
+      <Custom1>JSC</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>21</Bib>
+      <Name>UPHILL, Umar</Name>
+      <StartNumber>21</StartNumber>
+      <USSANumber> 167423</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>OST</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>OST</ClubQuota>
+      <Custom1>OST</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>22</Bib>
+      <Name>VALLEY, Vic</Name>
+      <StartNumber>22</StartNumber>
+      <USSANumber> 163842</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>LKLSE</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>LKLSE</ClubQuota>
+      <Custom1>LKLSE</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>23</Bib>
+      <Name>WILLOW, Will</Name>
+      <StartNumber>23</StartNumber>
+      <USSANumber> 170497</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>BDOGS</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>BDOGS</ClubQuota>
+      <Custom1>BDOGS</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>24</Bib>
+      <Name>YARROW, Xavier</Name>
+      <StartNumber>24</StartNumber>
+      <USSANumber> 149340</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>PANO</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>PANO</ClubQuota>
+      <Custom1>PANO</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>25</Bib>
+      <Name>ZEPHYR, Yuri</Name>
+      <StartNumber>25</StartNumber>
+      <USSANumber> 153449</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>VERNO</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>VERNO</ClubQuota>
+      <Custom1>VERNO</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>26</Bib>
+      <Name>BOULDER, Zach</Name>
+      <StartNumber>26</StartNumber>
+      <USSANumber> 172358</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>VST</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>VST</ClubQuota>
+      <Custom1>VST</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>27</Bib>
+      <Name>CORNICE, Adam</Name>
+      <StartNumber>27</StartNumber>
+      <USSANumber> 130701</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>CAS</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>CAS</ClubQuota>
+      <Custom1>CAS</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>28</Bib>
+      <Name>FALLLINE, Blake</Name>
+      <StartNumber>28</StartNumber>
+      <USSANumber> 197688</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>EVLVE</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>EVLVE</ClubQuota>
+      <Custom1>EVLVE</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>29</Bib>
+      <Name>GRANITE, Carl</Name>
+      <StartNumber>29</StartNumber>
+      <USSANumber> 113167</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>MTWAS</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>MTWAS</ClubQuota>
+      <Custom1>MTWAS</Custom1>
+    </Comp>
+    <Comp>
+      <Bib>30</Bib>
+      <Name>POWDER, Drew</Name>
+      <StartNumber>30</StartNumber>
+      <USSANumber> 177661</USSANumber>
+      <CompClass>U16</CompClass>
+      <Team>RDSC</Team>
+      <YearOfBirth>2010</YearOfBirth>
+      <UssaPoints1>99900</UssaPoints1>
+      <UssaPoints2>50000</UssaPoints2>
+      <UssaPoints3>50000</UssaPoints3>
+      <UssaPoints4>50000</UssaPoints4>
+      <UssaPoints5>99900</UssaPoints5>
+      <FisPoints1>99900</FisPoints1>
+      <FisPoints2>99900</FisPoints2>
+      <FisPoints3>99900</FisPoints3>
+      <FisPoints4>99900</FisPoints4>
+      <FisPoints5>99900</FisPoints5>
+      <FisPoints6>99900</FisPoints6>
+      <ClubQuota>RDSC</ClubQuota>
+      <Custom1>RDSC</Custom1>
+    </Comp>
+  </Men>
+  <Women>
+    <NumberComps>0</NumberComps>
+    <Header>
+      <Country>USA</Country>
+      <RaceType>2</RaceType>
+      <NumRuns>2</NumRuns>
+    </Header>
+    <Officials>
+</Officials>
+    <RunData1>
+</RunData1>
+    <RunData2>
+</RunData2>
+    <FFactors>
+</FFactors>
+    <RTData>
+</RTData>
+    <FISLiveData>
+</FISLiveData>
+    <Notes>
+</Notes>
+  </Women>
+  <TimingLog>
+</TimingLog>
+</SST_USSA_FIS_Race>
