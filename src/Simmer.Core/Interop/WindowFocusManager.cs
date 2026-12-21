@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 
@@ -15,6 +14,14 @@ public static class WindowFocusManager
     private const int RetryDelayMs = 20;
     private const int PostFocusDelayMs = 30;
 
+    /// <summary>
+    /// Held by everything in Simmer that moves keyboard focus or synthesizes keystrokes.
+    /// Start pulses, finish pulses, the save keystroke and the PTT focus switch all run on different
+    /// threads; without this they interleave (an F12 sent while Ctrl+Alt of a save are held arrives as
+    /// Ctrl+Alt+F12, or focus is pulled back to Simmer between a focus change and its keystroke).
+    /// </summary>
+    public static readonly object InputLock = new();
+
     [DllImport("user32.dll")]
     private static extern IntPtr GetForegroundWindow();
 
@@ -23,7 +30,7 @@ public static class WindowFocusManager
     private static extern bool SetForegroundWindow(IntPtr hWnd);
 
     [DllImport("user32.dll")]
-    private static extern IntPtr GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
+    private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
 
     [DllImport("user32.dll")]
     private static extern bool AttachThreadInput(uint idAttach, uint idAttachTo, bool fAttach);
@@ -43,7 +50,14 @@ public static class WindowFocusManager
     [DllImport("user32.dll")]
     private static extern bool IsIconic(IntPtr hWnd);
 
+    [DllImport("user32.dll")]
+    private static extern bool IsHungAppWindow(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    private static extern void mouse_event(uint dwFlags, int dx, int dy, uint dwData, UIntPtr dwExtraInfo);
+
     private const int SW_RESTORE = 9;
+    private const uint MOUSEEVENTF_MOVE = 0x0001;
 
     /// <summary>
     /// Gets the handle of the current foreground window.
@@ -81,31 +95,35 @@ public static class WindowFocusManager
             {
                 ShowWindow(hWnd, SW_RESTORE);
             }
-            BringWindowToTop(hWnd);
 
-            // Get thread IDs
             var currentThreadId = GetCurrentThreadId();
             var foregroundHwnd = GetForegroundWindow();
-            var foregroundThreadId = (uint)GetWindowThreadProcessId(foregroundHwnd, out _).ToInt32();
+            var foregroundThreadId = foregroundHwnd == IntPtr.Zero ? 0 : GetWindowThreadProcessId(foregroundHwnd, out _);
 
-            // Try AttachThreadInput pattern for reliable focus
-            if (currentThreadId != foregroundThreadId)
+            // Attaching to a hung thread's input queue blocks this thread too, so only attach to a live one.
+            var canAttach = foregroundThreadId != 0
+                && foregroundThreadId != currentThreadId
+                && !IsHungAppWindow(foregroundHwnd);
+
+            var attached = canAttach && AttachThreadInput(currentThreadId, foregroundThreadId, true);
+            try
             {
-                var attached = AttachThreadInput(currentThreadId, foregroundThreadId, true);
-                try
+                BringWindowToTop(hWnd);
+                SetForegroundWindow(hWnd);
+            }
+            finally
+            {
+                if (attached)
                 {
-                    SetForegroundWindow(hWnd);
-                }
-                finally
-                {
-                    if (attached)
-                    {
-                        AttachThreadInput(currentThreadId, foregroundThreadId, false);
-                    }
+                    AttachThreadInput(currentThreadId, foregroundThreadId, false);
                 }
             }
-            else
+
+            if (GetForegroundWindow() != hWnd)
             {
+                // Windows only lets the process that supplied the latest input change the foreground window.
+                // A zero-distance mouse move makes Simmer that process without moving anything.
+                mouse_event(MOUSEEVENTF_MOVE, 0, 0, 0, UIntPtr.Zero);
                 SetForegroundWindow(hWnd);
             }
 
@@ -146,6 +164,7 @@ public static class WindowFocusManager
 /// On construction, saves the current foreground window and attempts to focus the target.
 /// On disposal, restores focus to the previously focused window.
 /// </summary>
+/// <remarks>Callers should hold <see cref="WindowFocusManager.InputLock"/> for the scope's lifetime.</remarks>
 /// <example>
 /// using var focusScope = new FocusScope(targetHwnd);
 /// if (focusScope.FocusAcquired)
@@ -158,6 +177,7 @@ public static class WindowFocusManager
 public sealed class FocusScope : IDisposable
 {
     private readonly IntPtr _previousWindow;
+    private readonly IntPtr _targetWindow;
     private bool _disposed;
 
     /// <summary>
@@ -177,6 +197,7 @@ public sealed class FocusScope : IDisposable
     /// <param name="maxRetries">Maximum number of focus acquisition attempts.</param>
     public FocusScope(IntPtr targetHwnd, int maxRetries = 3)
     {
+        _targetWindow = targetHwnd;
         _previousWindow = WindowFocusManager.GetCurrentForegroundWindow();
         FocusAcquired = WindowFocusManager.BringToForegroundWithRetry(targetHwnd, maxRetries);
     }
@@ -191,8 +212,8 @@ public sealed class FocusScope : IDisposable
 
         _disposed = true;
 
-        // Restore previous window focus
-        if (_previousWindow != IntPtr.Zero)
+        // Restore previous window focus (nothing to do if the target already had it)
+        if (_previousWindow != IntPtr.Zero && _previousWindow != _targetWindow)
         {
             WindowFocusManager.BringToForeground(_previousWindow);
         }

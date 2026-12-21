@@ -21,6 +21,11 @@ Race files and screenshots from each run are kept in `%TEMP%\simmer-e2e`.
 - F11/F12 only work in **practice mode**, which needs *no timer configured* in Timing > Setup and Test.
   With one selected, even if disconnected, it uses demo mode: the keys do nothing and the timing window
   closes after 2 minutes. The harness clears the timer for the run and then restores the settings.
+- Its settings are in `National FIS Defaults.NatFIS` in its data folder. That is `Documents\Split Second\National FIS`
+  unless it has been moved, in which case the registry value `HKCU\Software\Split Second\National FIS\Data Folder`
+  says where (for example `C:\timing`). Older copies elsewhere, such as in `%LOCALAPPDATA%\VirtualStore`, are not used.
+- The red *Practice Start [F11]* and *Practice Finish [F12]* labels have no window handles, so they can't be read
+  from outside. The saved settings are the only way to tell practice mode from demo mode.
 - After the last forerunner it offers FD, FE, ... until the operator keys in bib 1.
 - Its race file reader works line by line. XML comments and `<X />` are rejected, and `<X></X>` on one
   line loads but silently drops every competitor. Empty elements need `<X>` and `</X>` on separate lines.

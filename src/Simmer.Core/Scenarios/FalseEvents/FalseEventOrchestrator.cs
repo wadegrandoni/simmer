@@ -202,7 +202,7 @@ public sealed class FalseEventOrchestrator : IDisposable
     private async Task ExecuteFalseStartAsync(string lastOnCourseBib)
     {
         // 1. Send the errant start pulse (F11)
-        var pulseSuccess = _timingProvider.SendStartPulse();
+        var pulseSuccess = await _timingProvider.SendStartPulseAsync();
         _log.LogFalseStartPulse("Errant start pulse");
         if (!pulseSuccess)
         {
@@ -277,7 +277,7 @@ public sealed class FalseEventOrchestrator : IDisposable
     private async Task ExecuteFalseFinishAsync(string lastFinishedBib)
     {
         // 1. Send the errant finish pulse (F12)
-        var pulseSuccess = _timingProvider.SendFinishPulse();
+        var pulseSuccess = await _timingProvider.SendFinishPulseAsync();
         _log.LogFalseFinishPulse("Errant finish pulse");
         if (!pulseSuccess)
         {

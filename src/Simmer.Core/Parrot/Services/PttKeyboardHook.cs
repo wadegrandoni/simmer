@@ -10,6 +10,12 @@ namespace Simmer.Core.Parrot.Services;
 /// Handles focus management: brings Simmer to foreground on PTT press,
 /// restores previous window on PTT release.
 /// </summary>
+/// <remarks>
+/// A low-level keyboard hook sees every key pressed anywhere in Windows, and Windows waits for the hook
+/// before delivering each one. The hook therefore lives on its own thread that does nothing but pump
+/// messages: on the UI thread, any moment the UI was busy would hold up the whole keyboard, including the
+/// F11/F12 Simmer injects, which then reached Simmer instead of Split Second.
+/// </remarks>
 [SupportedOSPlatform("windows")]
 public sealed class PttKeyboardHook : IPttStateProvider
 {
@@ -18,6 +24,8 @@ public sealed class PttKeyboardHook : IPttStateProvider
     private const int WM_KEYUP = 0x0101;
     private const int WM_SYSKEYDOWN = 0x0104;
     private const int WM_SYSKEYUP = 0x0105;
+    private const uint WM_QUIT = 0x0012;
+    private const uint LLKHF_INJECTED = 0x10;
 
     private delegate IntPtr LowLevelKeyboardProc(int nCode, IntPtr wParam, IntPtr lParam);
 
@@ -32,10 +40,31 @@ public sealed class PttKeyboardHook : IPttStateProvider
     private static extern IntPtr CallNextHookEx(IntPtr hhk, int nCode, IntPtr wParam, IntPtr lParam);
 
     [DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-    private static extern IntPtr GetModuleHandle(string lpModuleName);
+    private static extern IntPtr GetModuleHandle(string? lpModuleName);
+
+    [DllImport("kernel32.dll")]
+    private static extern uint GetCurrentThreadId();
 
     [DllImport("user32.dll")]
     private static extern short GetAsyncKeyState(int vKey);
+
+    [DllImport("user32.dll")]
+    private static extern int GetMessage(out MSG lpMsg, IntPtr hWnd, uint wMsgFilterMin, uint wMsgFilterMax);
+
+    [DllImport("user32.dll")]
+    private static extern bool PostThreadMessage(uint idThread, uint msg, IntPtr wParam, IntPtr lParam);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MSG
+    {
+        public IntPtr hwnd;
+        public uint message;
+        public IntPtr wParam;
+        public IntPtr lParam;
+        public uint time;
+        public int ptX;
+        public int ptY;
+    }
 
     [StructLayout(LayoutKind.Sequential)]
     private struct KBDLLHOOKSTRUCT
@@ -47,12 +76,15 @@ public sealed class PttKeyboardHook : IPttStateProvider
         public IntPtr dwExtraInfo;
     }
 
+    private readonly object _lifecycleLock = new();
+    private readonly IntPtr? _simmerWindowOverride;
     private IntPtr _hookId = IntPtr.Zero;
     private LowLevelKeyboardProc? _proc;
+    private Thread? _hookThread;
+    private uint _hookThreadId;
     private volatile PttKeyCode _pttKey = PttKeyCode.LeftControl;
     private volatile bool _isPttHeld;
     private IntPtr _previousWindow = IntPtr.Zero;
-    private readonly IntPtr _simmerWindow;
     private bool _disposed;
     private Timer? _watchdogTimer;
 
@@ -74,10 +106,21 @@ public sealed class PttKeyboardHook : IPttStateProvider
     /// <summary>
     /// Creates a new PTT keyboard hook.
     /// </summary>
-    /// <param name="simmerWindowHandle">Handle to the Simmer main window (optional, will use current process main window if not specified).</param>
+    /// <param name="simmerWindowHandle">Handle to the Simmer main window (optional: by default the process's
+    /// main window is looked up each time it is needed, since the hook is created before that window exists).</param>
     public PttKeyboardHook(IntPtr? simmerWindowHandle = null)
     {
-        _simmerWindow = simmerWindowHandle ?? Process.GetCurrentProcess().MainWindowHandle;
+        _simmerWindowOverride = simmerWindowHandle;
+    }
+
+    private IntPtr SimmerWindow
+    {
+        get
+        {
+            if (_simmerWindowOverride is { } hwnd && hwnd != IntPtr.Zero) return hwnd;
+            using var process = Process.GetCurrentProcess();
+            return process.MainWindowHandle;
+        }
     }
 
     /// <inheritdoc />
@@ -89,55 +132,117 @@ public sealed class PttKeyboardHook : IPttStateProvider
     /// <inheritdoc />
     public void Start()
     {
-        if (_hookId != IntPtr.Zero)
-            return;
-
-        _proc = HookCallback;
-        using var curProcess = Process.GetCurrentProcess();
-        using var curModule = curProcess.MainModule;
-
-        if (curModule == null)
-            throw new InvalidOperationException("Cannot get current process module");
-
-        _hookId = SetWindowsHookEx(WH_KEYBOARD_LL, _proc, GetModuleHandle(curModule.ModuleName), 0);
-
-        if (_hookId == IntPtr.Zero)
+        lock (_lifecycleLock)
         {
-            var error = Marshal.GetLastWin32Error();
-            throw new InvalidOperationException($"Failed to set keyboard hook. Error code: {error}");
-        }
+            ObjectDisposedException.ThrowIf(_disposed, this);
+            if (_hookThread != null)
+                return;
 
-        // Start watchdog timer to detect stuck PTT state
-        _watchdogTimer = new Timer(WatchdogCallback, null, 500, 500);
+            using var started = new ManualResetEventSlim();
+            Exception? startError = null;
+
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    _hookThreadId = GetCurrentThreadId();
+                    _proc = HookCallback;
+                    // For a low-level hook the module only has to be one loaded in this process.
+                    _hookId = SetWindowsHookEx(WH_KEYBOARD_LL, _proc, GetModuleHandle(null), 0);
+                    if (_hookId == IntPtr.Zero)
+                    {
+                        startError = new InvalidOperationException(
+                            $"Failed to set keyboard hook. Error code: {Marshal.GetLastWin32Error()}");
+                        return;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    startError = ex;
+                    return;
+                }
+                finally
+                {
+                    started.Set();
+                }
+
+                try
+                {
+                    // Pump until Stop() posts WM_QUIT. Windows calls the hook from inside GetMessage.
+                    while (GetMessage(out _, IntPtr.Zero, 0, 0) > 0)
+                    {
+                    }
+                }
+                finally
+                {
+                    UnhookWindowsHookEx(_hookId);
+                    _hookId = IntPtr.Zero;
+                }
+            })
+            {
+                IsBackground = true, // never keeps Simmer running after its window closes
+                Name = "PTT keyboard hook",
+                Priority = ThreadPriority.AboveNormal
+            };
+
+            thread.Start();
+            started.Wait();
+
+            if (startError != null)
+            {
+                thread.Join();
+                _proc = null;
+                throw startError as InvalidOperationException
+                      ?? new InvalidOperationException("Failed to set keyboard hook.", startError);
+            }
+
+            _hookThread = thread;
+
+            // Start watchdog timer to detect stuck PTT state
+            _watchdogTimer = new Timer(WatchdogCallback, null, 500, 500);
+        }
     }
 
     /// <inheritdoc />
     public void Stop()
     {
-        _watchdogTimer?.Dispose();
-        _watchdogTimer = null;
-
-        if (_hookId != IntPtr.Zero)
+        lock (_lifecycleLock)
         {
-            UnhookWindowsHookEx(_hookId);
-            _hookId = IntPtr.Zero;
+            _watchdogTimer?.Dispose();
+            _watchdogTimer = null;
+
+            if (_hookThread != null)
+            {
+                PostThreadMessage(_hookThreadId, WM_QUIT, IntPtr.Zero, IntPtr.Zero);
+                if (!_hookThread.Join(TimeSpan.FromSeconds(2)))
+                {
+                    Debug.WriteLine("Warning: PTT hook thread did not stop in time.");
+                }
+                _hookThread = null;
+                _hookThreadId = 0;
+            }
+
+            _proc = null;
+            _isPttHeld = false;
         }
-        _proc = null;
-        _isPttHeld = false;
     }
 
     private IntPtr HookCallback(int nCode, IntPtr wParam, IntPtr lParam)
     {
         // CRITICAL: This callback must return as fast as possible!
-        // Windows will kill the hook if it takes too long.
+        // Windows holds up every key in the system until it does, and drops the hook if it is too slow.
 
         if (nCode >= 0)
         {
             var hookStruct = Marshal.PtrToStructure<KBDLLHOOKSTRUCT>(lParam);
+
+            // Keys Simmer (or anything else) synthesizes are not the operator pressing the radio button.
+            // Without this, the Ctrl of Simmer's own Ctrl+Alt+S save looked like PTT on Left Ctrl.
+            var injected = (hookStruct.flags & LLKHF_INJECTED) != 0;
             var vkCode = (PttKeyCode)hookStruct.vkCode;
             var pttKey = _pttKey; // Read volatile once
 
-            if (vkCode == pttKey)
+            if (!injected && vkCode == pttKey)
             {
                 var msgType = wParam.ToInt32();
                 var isKeyDown = msgType == WM_KEYDOWN || msgType == WM_SYSKEYDOWN;
@@ -168,11 +273,16 @@ public sealed class PttKeyboardHook : IPttStateProvider
     {
         try
         {
-            // Save current foreground window and bring Simmer to front
-            _previousWindow = WindowFocusManager.GetCurrentForegroundWindow();
-            if (_simmerWindow != IntPtr.Zero && _previousWindow != _simmerWindow)
+            // Don't move focus in the middle of a keystroke being sent to Split Second.
+            lock (WindowFocusManager.InputLock)
             {
-                WindowFocusManager.BringToForeground(_simmerWindow);
+                // Save current foreground window and bring Simmer to front
+                var simmerWindow = SimmerWindow;
+                _previousWindow = WindowFocusManager.GetCurrentForegroundWindow();
+                if (simmerWindow != IntPtr.Zero && _previousWindow != simmerWindow)
+                {
+                    WindowFocusManager.BringToForeground(simmerWindow);
+                }
             }
 
             PttStateChanged?.Invoke(this, new PttStateChangedEventArgs
@@ -194,14 +304,18 @@ public sealed class PttKeyboardHook : IPttStateProvider
     {
         try
         {
-            var restoredWindow = _previousWindow;
-
-            // Restore previous foreground window
-            if (_previousWindow != IntPtr.Zero && _previousWindow != _simmerWindow)
+            IntPtr restoredWindow;
+            lock (WindowFocusManager.InputLock)
             {
-                WindowFocusManager.BringToForeground(_previousWindow);
+                restoredWindow = _previousWindow;
+
+                // Restore previous foreground window
+                if (_previousWindow != IntPtr.Zero && _previousWindow != SimmerWindow)
+                {
+                    WindowFocusManager.BringToForeground(_previousWindow);
+                }
+                _previousWindow = IntPtr.Zero;
             }
-            _previousWindow = IntPtr.Zero;
 
             PttStateChanged?.Invoke(this, new PttStateChangedEventArgs
             {

@@ -13,12 +13,16 @@ public sealed class SplitSecondSession : IDisposable
     private static readonly string Root = Path.Combine(Path.GetTempPath(), "simmer-e2e");
     private static readonly string SnapshotDir = Path.Combine(Root, "settings-snapshot");
     private static readonly string Documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-    private static readonly string DataDir = Path.Combine(Documents, "Split Second", "National FIS");
+
+    // Split Second's data folder can be moved (recorded in the registry). Changing the defaults anywhere else
+    // has no effect, so the timer stayed selected and the run used demo mode, and the real defaults were left
+    // pointing at a scratch race afterwards.
+    private static readonly string DataDir = Simmer.Core.Interop.SplitSecondSettings.DataFolder;
 
     // The defaults file also holds the recent files list and "last race", which Split Second reopens on launch.
     private static readonly string[] SettingsFiles =
     [
-        Path.Combine(DataDir, "National FIS Defaults.NatFIS"),
+        Path.Combine(DataDir, Simmer.Core.Interop.SplitSecondSettings.DefaultsFileName),
         Path.Combine(Documents, "SplitSecondTimingLog.txt")
     ];
 

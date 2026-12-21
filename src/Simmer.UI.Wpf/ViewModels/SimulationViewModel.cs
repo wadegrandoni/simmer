@@ -403,13 +403,22 @@ public partial class SimulationViewModel : ViewModelBase, IDisposable
 
     public void LoadConfiguration()
     {
+        // Never reset a run in progress: this used to re-enable Start, so a second simulation could be
+        // started on top of the first and both sent pulses.
+        if (IsRunning)
+            return;
+
         if (_sharedState.Configuration != null)
         {
             var config = _sharedState.Configuration;
             RaceName = config.RaceName;
             TotalCompetitors = config.CompetitorCount;
             RaceInfo = $"{config.RaceType} - {config.Gender}";
-            StatusMessage = "Configuration loaded. Press Start to begin simulation.";
+            var timerWarning = Simmer.Core.Interop.SplitSecondSettings.CurrentWarning();
+            StatusMessage = timerWarning == null
+                ? "Configuration loaded. Press Start to begin simulation."
+                : $"Configuration loaded. WARNING: {timerWarning}";
+            if (timerWarning != null) _logger.Warning("Split Second is not in practice mode: {Warning}", timerWarning);
             CanStart = true;
 
             // Check for real-time scoring
@@ -975,10 +984,11 @@ public partial class SimulationViewModel : ViewModelBase, IDisposable
 
         _simulator?.Stop();
         _cts?.Cancel();
-        IsRunning = false;
+        _speechService.Stop(); // cut off any announcement still playing
         IsPaused = false;
-        CanStart = true;
-        StatusMessage = "Simulation stopped.";
+        StatusMessage = "Stopping simulation...";
+        // IsRunning and CanStart are reset by StartSimulationAsync once the run has actually unwound,
+        // so Start cannot be pressed while the old run is still sending its last pulses.
     }
 
     [RelayCommand]

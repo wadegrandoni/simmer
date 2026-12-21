@@ -76,7 +76,7 @@ Step 3 makes sure you're in practice mode.
 Open PowerShell in your Downloads folder, run this, and compare the result with the `.sha256` file on the Releases page:
 
 ```powershell
-Get-FileHash .\Simmer-Setup-1.1.0.exe
+Get-FileHash .\Simmer-Setup-1.1.1.exe
 ```
 </details>
 
@@ -262,7 +262,8 @@ File** to check your work.
 
 | Problem | Try this |
 |---|---|
-| **Racers never start or finish in Split Second** | A timer is selected. Repeat [Step 3](#step-3-turn-on-practice-mode), then look for the red **Practice Start [F11]** label. |
+| **Racers never start or finish in Split Second** | A timer is selected. Repeat [Step 3](#step-3-turn-on-practice-mode), then look for the red **Practice Start [F11]** label. Simmer warns you about this on its Setup and Simulation screens. |
+| **Simmer says another copy is running without a window** | An earlier copy didn't shut down properly. Click **Yes** to end it. Only one copy of Simmer runs at a time, since two would both send keys to Split Second. |
 | **The timing window closes after 2 minutes** | That's demo mode, which has the same cause and the same fix. |
 | **Test Connection says "Not Found"** | Open the timing window in Split Second: **Timing > Time > 1st Run**. The main window isn't enough. |
 | **Bib 1's time went to "FD"** | Type `1` and press Enter at the start in Split Second after the last forerunner. |

@@ -443,6 +443,15 @@
                     <TextBlock Text="Split Second Connection" FontWeight="SemiBold" FontSize="16"/>
                     <TextBlock Text="Test the connection to Split Second before starting the simulation."
                                TextWrapping="Wrap" Foreground="Gray" FontSize="12" Margin="0,5,0,10"/>
+                    <Border Background="#FFF4E5" BorderBrush="#E67E00" BorderThickness="1" CornerRadius="4"
+                            Padding="10,8" Margin="0,0,0,10"
+                            Visibility="{Binding SplitSecondTimerWarning, Converter={StaticResource StringNotEmptyToVisibilityConverter}}">
+                        <TextBlock TextWrapping="Wrap" Foreground="#8A4B00">
+                            <Run Text="&#x26A0; Split Second is not in practice mode." FontWeight="SemiBold"/>
+                            <LineBreak/>
+                            <Run Text="{Binding SplitSecondTimerWarning, Mode=OneWay}"/>
+                        </TextBlock>
+                    </Border>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                         <Button Content="Test Connection" Command="{Binding TestConnectionCommand}" Padding="15,8"/>
                         <Button Content="Send Test Start (F11)" Command="{Binding SendTestStartCommand}"

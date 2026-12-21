@@ -559,7 +559,8 @@ public class RaceSimulator : IDisposable, IRaceSimulatorHooks
         currentSkier.StartTimeOfDay = DateTime.Now.TimeOfDay;
         currentSkier.Status = SkierStatus.OnCourse;
         bibsOnCourse.Add(currentSkier.Bib);
-        var pulseSuccess = _timingProvider.SendStartPulse();
+        // Off the UI thread: sending moves focus and waits for the keys to be delivered.
+        var pulseSuccess = await _timingProvider.SendStartPulseAsync();
         _log.LogStartPulse(currentSkier.Bib);
         if (!pulseSuccess)
         {

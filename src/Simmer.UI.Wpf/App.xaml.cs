@@ -28,10 +28,21 @@ public partial class App : Application
 {
     public static IServiceProvider Services { get; private set; } = null!;
 
+    // Never change: lets a second launch find the first. Same id as the installer's AppId.
+    private const string SingleInstanceMutexName = @"Local\Simmer-8C1B6E0C-6D0E-4B0A-9C55-2F1E9A7D4B31";
+    private static System.Threading.Mutex? _singleInstanceMutex;
+
     [SupportedOSPlatform("windows")]
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+
+        // Two copies would each send pulses and fight over keyboard focus.
+        if (!SingleInstance.TryAcquire(SingleInstanceMutexName, out _singleInstanceMutex))
+        {
+            Shutdown();
+            return;
+        }
 
         // Register global exception handlers
         DispatcherUnhandledException += OnDispatcherUnhandledException;
@@ -67,21 +78,57 @@ public partial class App : Application
     [SupportedOSPlatform("windows")]
     private void OnExit(object sender, ExitEventArgs e)
     {
-        CleanupPttHook();
+        // Backstop: if anything still holds the process open after cleanup (audio or speech threads), end it.
+        // A process left running after its window closed kept its keyboard hook and could still send keys.
+        var exitCode = e.ApplicationExitCode;
+        new System.Threading.Thread(() =>
+        {
+            System.Threading.Thread.Sleep(TimeSpan.FromSeconds(5));
+            Environment.Exit(exitCode);
+        }) { IsBackground = true, Name = "Exit watchdog" }.Start();
+
+        CleanUpServices(Services);
+
+        _singleInstanceMutex?.ReleaseMutex();
+        _singleInstanceMutex?.Dispose();
     }
 
+    /// <summary>
+    /// Stops a running simulation and releases the keyboard hook, audio devices and speech models.
+    /// </summary>
     [SupportedOSPlatform("windows")]
-    private static void CleanupPttHook()
+    private static void CleanUpServices(IServiceProvider? services)
     {
+        if (services == null) return;
+
         try
         {
-            var pttHook = Services?.GetService<IPttStateProvider>() as IDisposable;
-            pttHook?.Dispose();
+            var simulation = services.GetService<SimulationViewModel>();
+            if (simulation?.IsRunning == true) simulation.StopSimulationCommand.Execute(null);
         }
         catch
         {
             // Ignore cleanup errors during shutdown
         }
+
+        try
+        {
+            // The hook first: it affects every key typed on the machine.
+            services.GetService<IPttStateProvider>()?.Dispose();
+        }
+        catch
+        {
+            // Ignore cleanup errors during shutdown
+        }
+
+        // Disposing the container disposes every singleton. Some wait for their worker threads, so give up
+        // after a few seconds rather than hang on the way out.
+        var dispose = Task.Run(() =>
+        {
+            try { (services as IDisposable)?.Dispose(); }
+            catch { /* Ignore cleanup errors during shutdown */ }
+        });
+        dispose.Wait(TimeSpan.FromSeconds(3));
     }
 
     /// <summary>

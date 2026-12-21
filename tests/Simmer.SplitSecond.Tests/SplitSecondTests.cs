@@ -53,6 +53,8 @@ public sealed class SplitSecondTests(SplitSecondSession session, ITestOutputHelp
         App.OpenFirstRunTiming();
         _timing.IsTargetWindowAvailable().Should().BeTrue();
         _timing.GetTargetWindowTitle().Should().Contain("simmer_e2e_").And.Contain("1st RUN");
+        Simmer.Core.Interop.SplitSecondSettings.TryLoad()!.TimerConfigured.Should().BeFalse(
+            "the harness clears the timer, in the data folder Split Second really uses");
 
         App.CloseTiming();
         _timing.IsTargetWindowAvailable().Should().BeFalse("the timing window was closed");

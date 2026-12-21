@@ -68,6 +68,12 @@ public partial class SetupViewModel : ViewModelBase
     [ObservableProperty]
     private bool _splitSecondAvailable;
 
+    /// <summary>
+    /// Set when Split Second has a timer selected, in which case it ignores F11/F12. Empty when all is well.
+    /// </summary>
+    [ObservableProperty]
+    private string _splitSecondTimerWarning = string.Empty;
+
     [ObservableProperty]
     private string? _selectedStarterVoice;
 
@@ -179,7 +185,19 @@ public partial class SetupViewModel : ViewModelBase
 
         LoadAvailableVoices();
         LoadPersistedDirectory();
+        CheckSplitSecondTimerSettings();
         _ = LoadMicrophonesAsync();
+    }
+
+    /// <summary>
+    /// Warns when Split Second is set up with a timer: it then runs in demo mode and ignores the pulses.
+    /// </summary>
+    /// <returns>True if Split Second should accept F11/F12.</returns>
+    public bool CheckSplitSecondTimerSettings()
+    {
+        var warning = Simmer.Core.Interop.SplitSecondSettings.CurrentWarning();
+        SplitSecondTimerWarning = warning ?? string.Empty;
+        return warning == null;
     }
 
     private void LoadPersistedDirectory()
@@ -531,11 +549,14 @@ public partial class SetupViewModel : ViewModelBase
         try
         {
             SplitSecondAvailable = _timingProvider.IsTargetWindowAvailable();
+            var practiceMode = CheckSplitSecondTimerSettings();
 
             if (SplitSecondAvailable)
             {
                 var windowTitle = _timingProvider.GetTargetWindowTitle();
-                StatusMessage = $"Split Second found: {windowTitle}";
+                StatusMessage = practiceMode
+                    ? $"Split Second found: {windowTitle}"
+                    : $"Split Second found: {windowTitle}. WARNING: {SplitSecondTimerWarning}";
                 IsConnectionTested = true;
             }
             else
@@ -552,14 +573,18 @@ public partial class SetupViewModel : ViewModelBase
         }
     }
 
+    /// <summary>A sent pulse only proves the key was pressed; Split Second ignores it with a timer selected.</summary>
+    private string PulseSentMessage(string sent) =>
+        CheckSplitSecondTimerSettings() ? sent : $"{sent} WARNING: {SplitSecondTimerWarning}";
+
     [RelayCommand]
-    private void SendTestStart()
+    private async Task SendTestStartAsync()
     {
         try
         {
-            var success = _timingProvider.SendStartPulse();
+            var success = await _timingProvider.SendStartPulseAsync();
             StatusMessage = success
-                ? "Test start pulse (F11) sent to Split Second."
+                ? PulseSentMessage("Test start pulse (F11) sent to Split Second.")
                 : "Failed to send start pulse - could not focus Split Second window.";
         }
         catch (Exception ex)
@@ -569,13 +594,13 @@ public partial class SetupViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void SendTestFinish()
+    private async Task SendTestFinishAsync()
     {
         try
         {
-            var success = _timingProvider.SendFinishPulse();
+            var success = await _timingProvider.SendFinishPulseAsync();
             StatusMessage = success
-                ? "Test finish pulse (F12) sent to Split Second."
+                ? PulseSentMessage("Test finish pulse (F12) sent to Split Second.")
                 : "Failed to send finish pulse - could not focus Split Second window.";
         }
         catch (Exception ex)
